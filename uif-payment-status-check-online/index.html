@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en-ZA">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>UIF Payment Status Check Online: Pay Dates, EFT Clearing &amp; Calculator</title>
+  <meta name="description" content="Complete a UIF payment status check online safely. Estimate EFT clearing dates skipping SA public holidays, understand Pay Date stages, and fix missing payouts.">
+  <link rel="canonical" href="https://hafizwaqasblogger.github.io/uif-status-check-online/uif-payment-status-check-online/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="UIF Payment Status Check Online: Pay Dates &amp; EFT Clearing Times">
+  <meta property="og:description" content="Calculate your UIF payout window, check UI-6A continuation schedules, and resolve Payment Processed or Suspended bank holds.">
+  <meta property="og:url" content="https://hafizwaqasblogger.github.io/uif-status-check-online/uif-payment-status-check-online/">
+  <meta property="og:image" content="https://hafizwaqasblogger.github.io/uif-status-check-online/assets/images/uif-payment-timeline.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "UIF Payment Status Check Online: Pay Dates, EFT Clearing Times & Continuation",
+        "description": "Track your South African UIF payout online, calculate bank clearing dates excluding public holidays, and fix delayed EFT transfers.",
+        "image": "https://hafizwaqasblogger.github.io/uif-status-check-online/assets/images/uif-payment-timeline.jpg",
+        "datePublished": "2026-12-19",
+        "dateModified": "2026-12-19",
+        "author": {
+          "@type": "Person",
+          "name": "Thabo Mokoena",
+          "jobTitle": "South African Payroll & UIF Compliance Analyst"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "UIFVerify SA"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does UIF have a fixed monthly payment date like SASSA?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. UIF payments follow individual claim approval dates and 30 to 35 day UI-6A continuation cycles rather than a fixed national calendar date."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How many working days does a UIF payment take to reflect in my bank?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "After UIF marks a batch as Payment Processed, South African banks clear the EFT within 2 to 3 working days excluding weekends and public holidays."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why does my UIF status show Paid but zero money arrived?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Funds usually fail to land when bank account details on Form UI-2.8 mismatch your South African ID or the nominated bank account became dormant."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "When must I submit Form UI-6A for my next UIF payment?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Submit your UI-6A continuation confirmation every 30 to 35 days via UIF Online, the official mobile app, or *134*843# to release subsequent payments."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="trust-strip">
+    <div class="container trust-strip-inner">
+      <div>
+        <strong>POPIA Safe Toolkit:</strong> Independent guide — never share banking PINs or uFiling passwords on third-party sites.
+      </div>
+      <div class="trust-strip-actions">
+        <button type="button" class="chip-btn" data-copy="*134*843#">Copy USSD: *134*843#</button>
+        <button type="button" class="chip-btn" data-copy="0800 030 007">Copy Call Centre: 0800 030 007</button>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="../" aria-label="UIFVerify SA Home">
+        <img src="../assets/images/logo.svg" alt="UIFVerify SA Logo" width="240" height="48">
+      </a>
+
+      <button type="button" id="mobile-menu-toggle" class="mobile-menu-btn" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation menu">
+        ☰
+      </button>
+
+      <nav id="primary-nav" class="main-nav" aria-label="Primary Navigation">
+        <a class="nav-link" href="../">UIF Status Check</a>
+        <a class="nav-link" href="../uif-payment-status-check-online/" aria-current="page">Payment Status</a>
+        <a class="nav-link" href="../uif-status-check-online-ussd/">USSD *134*843#</a>
+        <a class="nav-link" href="../tools/">All UIF Tools</a>
+        <a class="nav-link" href="../about-editorial-policy/">Editorial &amp; Research</a>
+        <a class="nav-link" href="../privacy-security/">Privacy &amp; Security</a>
+      </nav>
+
+      <a class="header-cta" href="https://uifonline.labour.gov.za" data-official-portal="Official UIF Online Claims Portal">
+        Official Portal ↗
+      </a>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero">
+      <div class="container">
+        <nav aria-label="Breadcrumb">
+          <ol class="breadcrumb">
+            <li><a href="../">Home</a></li>
+            <li aria-hidden="true">/</li>
+            <li aria-current="page">UIF Payment Status Check Online</li>
+          </ol>
+        </nav>
+
+        <div class="hero-grid">
+          <div>
+            <span class="badge badge-blue">Payment Tracking &amp; Bank Clearing Guide</span>
+            <h1>UIF Payment Status Check Online: Pay Dates, EFT Clearing &amp; Continuation</h1>
+
+            <div class="article-meta-bar">
+              <span><strong>Written by:</strong> Thabo Mokoena (Payroll &amp; UIF Compliance Analyst)</span>
+              <span><strong>Published:</strong> <time datetime="2026-12-19">19 December 2026</time></span>
+              <span><strong>Verified:</strong> <time datetime="2026-12-19">19 December 2026</time></span>
+            </div>
+
+            <div class="hero-intro">
+              <p>Run a <strong>uif payment status check online</strong> by signing into <a href="https://uifonline.labour.gov.za" data-official-portal="Official UIF Online Claims Portal">UIF Online</a> to view your live payment history, batch release dates, and Rand payout amounts. Unlike SASSA grants, UIF runs personalized payment cycles tied directly to your approval date and monthly continuation filings.</p>
+              <p>Error-free first claims typically disburse within 7 to 21 business days, while subsequent continuation payouts release in 3 to 7 business days. Once your portal status switches to Payment Processed, allow 2 to 3 working days excluding weekends and South African public holidays for EFT bank clearing.</p>
+            </div>
+
+            <div class="quick-action-row">
+              <a class="btn btn-primary" href="https://uifonline.labour.gov.za" data-official-portal="Official UIF Online Claims Portal">Check Payouts on UIF Online ↗</a>
+              <a class="btn btn-outline" href="../uif-status-check-online-ussd/">Check Payment via *134*843#</a>
+            </div>
+          </div>
+
+          <aside class="card card-elevated" aria-label="Interactive UIF Payment Clearing Date Calculator">
+            <div class="tool-panel-header">
+              <h2>Payment Clearing &amp; UI-6A Date Estimator</h2>
+              <span class="badge badge-emerald">SA Public Holiday Aware</span>
+            </div>
+
+            <form id="uif-payment-calc-form">
+              <div class="form-grid">
+                <div class="form-group full">
+                  <label class="form-label" for="pay-stage">1. Current Claim / Payment Stage</label>
+                  <select id="pay-stage" class="form-control">
+                    <option value="processed">Payment Processed (EFT Released to Bank)</option>
+                    <option value="continuation">Follow-Up UI-6A Continuation Submitted</option>
+                    <option value="new_claim">New Clean Claim Submitted Online</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="pay-event-date">2. Date Stage Appeared</label>
+                  <input id="pay-event-date" type="date" class="form-control mono">
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="pay-bank">3. Destination SA Bank</label>
+                  <select id="pay-bank" class="form-control">
+                    <option value="Capitec Bank">Capitec Bank</option>
+                    <option value="FNB (First National Bank)">FNB</option>
+                    <option value="Standard Bank">Standard Bank</option>
+                    <option value="Absa Bank">Absa Bank</option>
+                    <option value="Nedbank">Nedbank</option>
+                    <option value="TymeBank / Other EFT Bank">TymeBank / Other SA Bank</option>
+                  </select>
+                </div>
+              </div>
+            </form>
+
+            <div id="uif-payment-calc-output" class="result-box" aria-live="polite"></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <div class="container article-layout">
+      <aside class="toc-sidebar" aria-label="Article Navigation">
+        <div class="toc-card">
+          <h2 class="toc-title">On This Page</h2>
+          <ul class="toc-list">
+            <li><a href="#payment-summary">Executive Summary</a></li>
+            <li><a href="#check-payment-methods">3 Official Ways to Check</a></li>
+            <li><a href="#clearing-timelines">Clearing &amp; Schedule Rules</a></li>
+            <li><a href="#payout-estimator">Calculate Expected Rand Payout</a></li>
+            <li><a href="#fix-delayed-payments">Fix Paid-But-Missing Delays</a></li>
+            <li><a href="#payment-faq">Payment FAQs</a></li>
+          </ul>
+        </div>
+      </aside>
+
+      <article class="article-main">
+        <section id="payment-summary" class="summary-box">
+          <h2>Article Summary: UIF Payment Status &amp; Release Rules</h2>
+          <p>UIF payout speed depends on three checkpoints: employer UI-19 compliance, clean UI-2.8 banking verification, and timely Form UI-6A continuations. Review these core payment timelines before contacting the helpline.</p>
+          <div class="summary-grid">
+            <div class="summary-item">
+              <strong>First Claim Turnaround</strong>
+              Allow 7 to 21 working days when all employer declarations are clean and Green.
+            </div>
+            <div class="summary-item">
+              <strong>Follow-Up Continuation</strong>
+              Submits every 30 to 35 days via UI-6A and clears in 3 to 7 working days.
+            </div>
+            <div class="summary-item">
+              <strong>EFT Bank Settlement</strong>
+              Banks deposit funds within 2 to 3 working days after Payment Processed appears.
+            </div>
+            <div class="summary-item">
+              <strong>Extended Credit Taper</strong>
+              Days 1 to 238 pay full 38%–60% IRR while days 239 to 365 pay 20% of Daily Income.
+            </div>
+          </div>
+        </section>
+
+        <section id="check-payment-methods" class="article-section">
+          <h2>3 Official Channels to Check Your UIF Payment Status Online</h2>
+          <p>Track both scheduled Pay Dates and completed EFT batches using the Department of Employment and Labour channels listed below. Never pay any consultant or third-party app to fast-track your disbursement.</p>
+
+          <figure class="figure-box">
+            <img src="../assets/images/uif-payment-timeline.jpg" alt="4-stage horizontal financial clearing graphic showing Application Approved, EFT Batch Processing, 2 to 3 Working Days clearing, and Funds Deposited with Continuation Calendar" width="1280" height="720" loading="eager">
+            <figcaption>Standard South African UIF EFT payment clearing journey from approval to monthly continuation scheduling.</figcaption>
+          </figure>
+
+          <h3>1. Check Payment History on UIF Online (uifonline.labour.gov.za)</h3>
+          <p>Sign into <a href="https://uifonline.labour.gov.za" data-official-portal="Official UIF Online Claims Portal">uifonline.labour.gov.za</a> and open the active claim payment history tab. Look for the exact Pay Date, authorized Rand amount, and payment batch status label.</p>
+
+          <h3>2. Check Payment Dates via USSD (*134*843#)</h3>
+          <p>Dial <strong>*134*843#</strong> on your mobile handset without data and choose Option 2 for Payment Status. Enter your 13-digit South African ID number to read your latest authorized payment date before the session times out.</p>
+
+          <h3>3. Confirm Bank Destination via Call Centre (0800 030 007)</h3>
+          <p>Call <strong>0800 030 007</strong> between 07:30 and 16:00 on weekdays if an EFT batch fails to reflect after 3 working days. Ask the agent to read back the authorization date, payout Rand total, and final digits of the destination bank account.</p>
+        </section>
+
+        <section id="clearing-timelines" class="article-section">
+          <h2>UIF Payment Schedules and Bank Clearing Rules Explained</h2>
+          <p>Many claimants confuse monthly SASSA social grant calendars with Unemployment Insurance Fund disbursements. Understanding how UIF calculates clearing windows eliminates unnecessary stress over weekends and public holidays.</p>
+
+          <h3>Why UIF Does Not Follow a Fixed Monthly Payday</h3>
+          <p>UIF pays contributors based on individual claim approval dates rather than a national calendar date such as the 1st or 15th. Your follow-up payout cycle runs roughly every four weeks once you confirm ongoing unemployment on Form UI-6A.</p>
+
+          <h3>Public Holidays Act and Weekend Processing Delays</h3>
+          <p>UIF treasury EFT batches execute strictly on Monday through Friday business days. Under South Africa's Public Holidays Act, whenever an official holiday falls on a Sunday, the following Monday becomes a non-clearing bank holiday.</p>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Payment Stage</th>
+                  <th>Portal Label</th>
+                  <th>Business Days</th>
+                  <th>What Happens Next</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>New Claim Cleared</td>
+                  <td>Approved / Authorized</td>
+                  <td>7–21 days from intake</td>
+                  <td>Claim enters the EFT payment batch generator.</td>
+                </tr>
+                <tr>
+                  <td>Monthly Check-In</td>
+                  <td>Continuation Processed</td>
+                  <td>3–7 days from UI-6A</td>
+                  <td>Next 30-day credit slice unlocks for disbursement.</td>
+                </tr>
+                <tr>
+                  <td>Bank Transfer Active</td>
+                  <td>Payment Processed / Paid</td>
+                  <td>2–3 working days</td>
+                  <td>Interbank EFT settles into your UI-2.8 account.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="payout-estimator" class="article-section">
+          <h2>Calculate Your Expected Daily and Monthly UIF Payout</h2>
+          <p>Enter your gross average salary over the last 6 months and total contribution months below to project your payout accurately. The calculator enforces the statutory R17,712 salary ceiling and distinguishes full Tier-1 payouts from Day 239–365 Tier-2 payouts.</p>
+
+          <form id="uif-benefit-calc-form" class="card">
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label" for="calc-benefit-type">Benefit Type</label>
+                <select id="calc-benefit-type" class="form-control">
+                  <option value="unemployment">Unemployment (38%–60% Scale)</option>
+                  <option value="maternity">Maternity (66% Flat / 121 Days)</option>
+                  <option value="illness">Illness (38%–60% Scale)</option>
+                  <option value="parental">Parental (66% Flat / 10 Days)</option>
+                  <option value="adoption">Adoption (66% Flat / 70 Days)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="calc-salary">Average Monthly Gross Salary (ZAR)</label>
+                <input id="calc-salary" type="number" min="0" max="500000" step="100" value="15000" class="form-control mono">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="calc-months">Months Contributed (Last 4 Years)</label>
+                <input id="calc-months" type="number" min="1" max="48" value="36" class="form-control mono">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="calc-used-days">Days Already Claimed in 4-Yr Cycle</label>
+                <input id="calc-used-days" type="number" min="0" max="365" value="0" class="form-control mono">
+              </div>
+              <div class="form-group full">
+                <label class="form-label" for="calc-topup">Employer Partial Top-Up Salary During Leave (ZAR/mo, optional)</label>
+                <input id="calc-topup" type="number" min="0" max="500000" step="100" value="0" class="form-control mono">
+              </div>
+            </div>
+            <div id="uif-benefit-calc-output" class="result-box" aria-live="polite"></div>
+          </form>
+        </section>
+
+        <section id="fix-delayed-payments" class="article-section">
+          <h2>How to Fix Stuck, Paid-But-Missing, or Suspended Payments</h2>
+          <p>Even after approval, administrative holds frequently pause EFT releases until you resolve bank or continuation discrepancies. Match your symptom against these three verified fixes to restore payouts quickly.</p>
+
+          <h3>Banking Mismatches on Form UI-2.8</h3>
+          <p>UIF rejects EFT deposits whenever your bank account name, branch code, or ID link mismatches your Home Affairs profile. Obtain a fresh bank-stamped UI-2.8 form or certified bank confirmation letter and upload it or submit it at a Labour Centre.</p>
+
+          <h3>Missed Form UI-6A Continuation Windows</h3>
+          <p>Monthly payouts halt automatically if you forget to sign your continuation declaration confirming you remain unemployed. File Form UI-6A every 30 to 35 days via UIF Online, the official UIF app, or *134*843# without starting a brand-new claim.</p>
+
+          <h3>Overlapping Employer Salary Declarations</h3>
+          <p>Automated fraud controls suspend claims whenever an employer accidentally leaves you marked as active on monthly uFiling submissions. Ask your former HR office for an updated termination declaration and report lingering blocks to <a href="../tools/#provincial-directory">your Provincial Labour Centre</a>.</p>
+        </section>
+
+        <section id="payment-faq" class="article-section">
+          <h2>Frequently Asked Questions About UIF Payment Status</h2>
+          <div class="faq-list">
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="pfaq-1">
+                <span>Does UIF pay on a fixed monthly date like SASSA grants?</span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </button>
+              <div id="pfaq-1" class="faq-panel" hidden>
+                <p>No. UIF does not use a fixed monthly national payday; each claimant gets paid roughly every 4 weeks following claim approval and monthly UI-6A continuation verification.</p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="pfaq-2">
+                <span>How long after Payment Processed will money reflect in Capitec or FNB?</span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </button>
+              <div id="pfaq-2" class="faq-panel" hidden>
+                <p>Standard interbank EFT settlement takes 2 to 3 full working days across Capitec, FNB, Standard Bank, Absa, and Nedbank. Weekends and South African public holidays pause settlement until the next business morning.</p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="pfaq-3">
+                <span>Why does my payout drop after 238 days of unemployment?</span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </button>
+              <div id="pfaq-3" class="faq-panel" hidden>
+                <p>Statutory rules pay your full 38% to 60% Income Replacement Rate for the first 238 credit days. Remaining credit days from day 239 up to day 365 pay at a flat 20% taper of your Daily Income.</p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="pfaq-4">
+                <span>What if UIF suspends my payment without warning?</span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </button>
+              <div id="pfaq-4" class="faq-panel" hidden>
+                <p>Call 0800 030 007 immediately to verify whether your bank rejected the EFT or an employer flagged overlapping wages. Bring a fresh bank-stamped UI-2.8 form and your ID to your nearest Labour Centre if phone staff require physical verification.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3>UIFVerify SA</h3>
+          <p>Independent South African UIF verification guide, statutory benefit calculator, and USSD simulator. We never request passwords, PINs, or private banking tokens.</p>
+        </div>
+        <div>
+          <h3>Core Guides</h3>
+          <ul class="footer-links">
+            <li><a href="../">UIF Status Check Online</a></li>
+            <li><a href="../uif-payment-status-check-online/">UIF Payment Status Check Online</a></li>
+            <li><a href="../uif-status-check-online-ussd/">UIF Status Check Online USSD</a></li>
+            <li><a href="../tools/">All 6 Interactive Tools</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Official .gov.za Links</h3>
+          <ul class="footer-links">
+            <li><a href="https://uifonline.labour.gov.za" data-official-portal="Official UIF Online Claims Portal">uifonline.labour.gov.za</a></li>
+            <li><a href="https://ufiling.labour.gov.za/uif/" data-official-portal="Official uFiling Contributions Portal">ufiling.labour.gov.za</a></li>
+            <li><a href="https://www.labour.gov.za" data-official-portal="Department of Employment and Labour">labour.gov.za</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Governance &amp; Trust</h3>
+          <ul class="footer-links">
+            <li><a href="../about-editorial-policy/">Editorial Policy &amp; Research</a></li>
+            <li><a href="../privacy-security/">POPIA Privacy &amp; Security</a></li>
+            <li><a href="../sitemap.xml">XML Sitemap</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 UIFVerify SA — Independent Educational &amp; Diagnostic Platform (Not affiliated with the Department of Employment and Labour).</span>
+        <span>Free Official Helpline: 0800 030 007 | Free USSD: *134*843#</span>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="../assets/js/app.js"></script>
+</body>
+</html>

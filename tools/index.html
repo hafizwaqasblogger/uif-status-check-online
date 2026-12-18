@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en-ZA">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>All UIF Tools — Calculator, Luhn ID Check, Appeal Timer &amp; Labour Centres</title>
+  <meta name="description" content="Use 6 free client-side UIF tools: benefit calculator, SA ID Luhn validator, payment clearing estimator, document checklist builder, 90-day UI-12 appeal timer, and 9-province locator.">
+  <link rel="canonical" href="https://hafizwaqasblogger.github.io/uif-status-check-online/tools/">
+  <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="trust-strip">
+    <div class="container trust-strip-inner">
+      <div>
+        <strong>POPIA Safe Toolkit:</strong> All calculators and validators execute 100% inside your browser.
+      </div>
+      <div class="trust-strip-actions">
+        <button type="button" class="chip-btn" data-copy="*134*843#">Copy USSD: *134*843#</button>
+        <button type="button" class="chip-btn" data-copy="0800 030 007">Copy Call Centre: 0800 030 007</button>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="../" aria-label="UIFVerify SA Home">
+        <img src="../assets/images/logo.svg" alt="UIFVerify SA Logo" width="240" height="48">
+      </a>
+
+      <button type="button" id="mobile-menu-toggle" class="mobile-menu-btn" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation menu">
+        ☰
+      </button>
+
+      <nav id="primary-nav" class="main-nav" aria-label="Primary Navigation">
+        <a class="nav-link" href="../">UIF Status Check</a>
+        <a class="nav-link" href="../uif-payment-status-check-online/">Payment Status</a>
+        <a class="nav-link" href="../uif-status-check-online-ussd/">USSD *134*843#</a>
+        <a class="nav-link" href="../tools/" aria-current="page">All UIF Tools</a>
+        <a class="nav-link" href="../about-editorial-policy/">Editorial &amp; Research</a>
+        <a class="nav-link" href="../privacy-security/">Privacy &amp; Security</a>
+      </nav>
+
+      <a class="header-cta" href="https://uifonline.labour.gov.za" data-official-portal="Official UIF Online Claims Portal">
+        Official Portal ↗
+      </a>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero">
+      <div class="container">
+        <nav aria-label="Breadcrumb">
+          <ol class="breadcrumb">
+            <li><a href="../">Home</a></li>
+            <li aria-hidden="true">/</li>
+            <li aria-current="page">Interactive UIF Toolkit</li>
+          </ol>
+        </nav>
+        <span class="badge badge-emerald">6 Free Workable Self-Service Utilities</span>
+        <h1>South African UIF Interactive Toolkit Hub</h1>
+        <div class="hero-intro">
+          <p>Run every statutory calculation, SA ID validation, EFT payment projection, document readiness check, and 90-day appeal deadline lookup in one secure workspace. Every tool computes directly on your device without transmitting sensitive personal numbers.</p>
+        </div>
+        <div class="quick-action-row">
+          <a class="btn btn-primary btn-sm" href="#calc-section">1. Benefit Calculator</a>
+          <a class="btn btn-outline btn-sm" href="#diag-section">2. Status Troubleshooter</a>
+          <a class="btn btn-outline btn-sm" href="#payment-section">3. Clearing Estimator</a>
+          <a class="btn btn-outline btn-sm" href="#checklist-section">4. Checklist &amp; UI-12 Timer</a>
+          <a class="btn btn-outline btn-sm" href="#id-section">5. SA ID Luhn Check</a>
+          <a class="btn btn-outline btn-sm" href="#provincial-directory">6. 9 Provincial Offices</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="container article-layout">
+      <aside class="toc-sidebar">
+        <div class="toc-card">
+          <h2 class="toc-title">Toolkit Jump Links</h2>
+          <ul class="toc-list">
+            <li><a href="#calc-section">Statutory Benefit Calculator</a></li>
+            <li><a href="#diag-section">Claim Status Diagnostic</a></li>
+            <li><a href="#payment-section">EFT Clearing Estimator</a></li>
+            <li><a href="#checklist-section">Checklist &amp; 90-Day Appeal</a></li>
+            <li><a href="#id-section">SA ID Validator &amp; Status Search</a></li>
+            <li><a href="#provincial-directory">Provincial Labour Centres</a></li>
+          </ul>
+        </div>
+      </aside>
+
+      <div class="article-main">
+        <section id="calc-section" class="article-section">
+          <h2>1. Statutory UIF Benefit &amp; Credit Days Calculator</h2>
+          <p>Calculate exact Daily Income (Y1), Income Replacement Rate (38%–60% sliding scale or 66% maternity/parental flat rate), credit days, and 2% monthly payroll contributions.</p>
+          <form id="uif-benefit-calc-form">
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label" for="calc-benefit-type">Benefit Type</label>
+                <select id="calc-benefit-type" class="form-control">
+                  <option value="unemployment">Unemployment (38%–60% Scale)</option>
+                  <option value="maternity">Maternity (66% Flat / 121 Days)</option>
+                  <option value="illness">Illness (38%–60% Scale)</option>
+                  <option value="parental">Parental (66% Flat / 10 Days)</option>
+                  <option value="adoption">Adoption (66% Flat / 70 Days)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="calc-salary">Avg Gross Monthly Salary (ZAR)</label>
+                <input id="calc-salary" type="number" min="0" max="500000" step="100" value="14000" class="form-control mono">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="calc-months">Months Worked (Last 4 Years)</label>
+                <input id="calc-months" type="number" min="1" max="48" value="36" class="form-control mono">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="calc-used-days">Days Already Claimed</label>
+                <input id="calc-used-days" type="number" min="0" max="365" value="0" class="form-control mono">
+              </div>
+              <div class="form-group full">
+                <label class="form-label" for="calc-topup">Employer Partial Pay During Leave (ZAR/mo)</label>
+                <input id="calc-topup" type="number" min="0" max="500000" step="100" value="0" class="form-control mono">
+              </div>
+            </div>
+            <div id="uif-benefit-calc-output" class="result-box" aria-live="polite"></div>
+          </form>
+        </section>
+
+        <section id="diag-section" class="article-section">
+          <h2>2. Interactive Claim Status Diagnostic Wizard</h2>
+          <p>Select your claim type, portal status, and wait time to generate a tailored resolution plan and call centre script.</p>
+          <form id="uif-diagnostic-form">
+            <div class="form-grid">
+              <div class="form-group full">
+                <label class="form-label" for="diag-claim-type">Benefit Type</label>
+                <select id="diag-claim-type" class="form-control">
+                  <option value="unemployment">Unemployment Benefits (Form UI-2.1)</option>
+                  <option value="maternity">Maternity Benefits (Form UI-2.3)</option>
+                  <option value="illness">Illness Benefits (Form UI-2.2)</option>
+                  <option value="parental">Parental Benefits (Form UI-2.9)</option>
+                  <option value="adoption">Adoption Benefits (Form UI-2.4)</option>
+                  <option value="dependants">Dependants Benefits (UI-2.5 / UI-2.6)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="diag-status">Portal Status</label>
+                <select id="diag-status" class="form-control">
+                  <option value="pending">Pending / In Progress</option>
+                  <option value="approved">Approved / Authorized</option>
+                  <option value="paid">Payment Processed / Paid</option>
+                  <option value="suspended">Suspended / Reserved</option>
+                  <option value="rejected">Rejected / Disallowed</option>
+                  <option value="no_record">No Employer Record Found</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="diag-days">Days Waiting</label>
+                <select id="diag-days" class="form-control">
+                  <option value="0_14">0 to 14 Days</option>
+                  <option value="15_30" selected>15 to 30 Days</option>
+                  <option value="31_plus">Over 30 Days</option>
+                </select>
+              </div>
+            </div>
+          </form>
+          <div id="uif-diagnostic-output" class="result-box" aria-live="polite"></div>
+        </section>
+
+        <section id="payment-section" class="article-section">
+          <h2>3. EFT Payment Clearing &amp; UI-6A Continuation Estimator</h2>
+          <p>Project South African business-day EFT settlement dates automatically skipping weekends and statutory public holidays.</p>
+          <form id="uif-payment-calc-form">
+            <div class="form-grid">
+              <div class="form-group full">
+                <label class="form-label" for="pay-stage">Current Payment Stage</label>
+                <select id="pay-stage" class="form-control">
+                  <option value="processed">Payment Processed (EFT Released)</option>
+                  <option value="continuation">UI-6A Continuation Submitted</option>
+                  <option value="new_claim">New Clean Claim Submitted</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="pay-event-date">Stage Date</label>
+                <input id="pay-event-date" type="date" class="form-control mono">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="pay-bank">Bank</label>
+                <select id="pay-bank" class="form-control">
+                  <option value="Capitec Bank">Capitec Bank</option>
+                  <option value="FNB">FNB</option>
+                  <option value="Standard Bank">Standard Bank</option>
+                  <option value="Absa Bank">Absa Bank</option>
+                  <option value="Nedbank">Nedbank</option>
+                </select>
+              </div>
+            </div>
+          </form>
+          <div id="uif-payment-calc-output" class="result-box" aria-live="polite"></div>
+        </section>
+
+        <section id="checklist-section" class="article-section">
+          <h2>4. Printable Document Readiness Checklist &amp; 90-Day UI-12 Appeal Timer</h2>
+          <div class="cards-grid-2">
+            <div>
+              <h3>Custom Document Checklist</h3>
+              <div class="form-group">
+                <label class="form-label" for="checklist-benefit-select">Select Claim Category</label>
+                <select id="checklist-benefit-select" class="form-control">
+                  <option value="Unemployment">Unemployment Claim (UI-2.1)</option>
+                  <option value="Maternity">Maternity Claim (UI-2.3)</option>
+                  <option value="Illness">Illness Claim (UI-2.2)</option>
+                  <option value="Parental">Parental Claim (UI-2.9)</option>
+                  <option value="Adoption">Adoption Claim (UI-2.4)</option>
+                  <option value="Dependants">Dependants Claim (UI-2.5 / UI-2.6)</option>
+                </select>
+              </div>
+              <div class="progress-track"><div id="checklist-progress-bar" class="progress-fill"></div></div>
+              <p id="checklist-progress-text"></p>
+              <div id="checklist-items"></div>
+              <div class="quick-action-row no-print">
+                <button type="button" id="checklist-print-btn" class="btn btn-primary btn-sm">Print / Save PDF Checklist</button>
+                <button type="button" id="checklist-clear-btn" class="btn btn-outline btn-sm">Reset Checkboxes</button>
+              </div>
+            </div>
+
+            <div>
+              <h3>90-Day Form UI-12 Appeal Calculator</h3>
+              <p>Enter the exact date your UIF rejection notice arrived to compute your statutory 90-calendar-day appeal deadline.</p>
+              <div class="form-group">
+                <label class="form-label" for="appeal-rejection-date">Rejection Notice Date</label>
+                <input id="appeal-rejection-date" type="date" class="form-control mono">
+              </div>
+              <div id="appeal-deadline-output" class="result-box" aria-live="polite"></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="id-section" class="article-section">
+          <h2>5. SA 13-Digit ID Luhn Validator &amp; Status Code Search</h2>
+          <div class="cards-grid-2">
+            <div>
+              <div class="tool-panel-header">
+                <h3>SA ID Structural &amp; Luhn Check</h3>
+                <button type="button" id="sa-id-demo-btn" class="btn btn-outline btn-sm">Fill Safe Demo ID</button>
+              </div>
+              <form id="sa-id-validator-form">
+                <div class="form-group">
+                  <label class="form-label" for="sa-id-input">13-Digit SA ID Number</label>
+                  <input id="sa-id-input" type="text" inputmode="numeric" maxlength="15" class="form-control mono" placeholder="Enter 13 digits">
+                </div>
+              </form>
+              <div id="sa-id-output" class="result-box" aria-live="polite"></div>
+            </div>
+
+            <div>
+              <h3>Search All Official Status Codes</h3>
+              <div class="form-group">
+                <label class="form-label" for="status-explorer-search">Filter Status Label</label>
+                <input id="status-explorer-search" type="search" class="form-control" placeholder="Type Pending, Approved, Red, Paid...">
+              </div>
+              <div id="status-explorer-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="provincial-directory" class="article-section">
+          <h2>6. Department of Employment and Labour 9-Province Directory</h2>
+          <p>Search verified provincial customer care addresses, phone numbers, and emails across all nine South African provinces plus the Pretoria Head Office.</p>
+          <div class="form-group">
+            <label class="form-label" for="province-filter">Search Province or City (e.g. Gauteng, Cape Town, Durban, Pretoria)</label>
+            <input id="province-filter" type="search" class="form-control" placeholder="Type province or city name...">
+          </div>
+          <div id="province-office-list" class="cards-grid-2" aria-live="polite"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3>UIFVerify SA</h3>
+          <p>Independent South African UIF verification guide, statutory benefit calculator, and USSD simulator. We never request passwords, PINs, or private banking tokens.</p>
+        </div>
+        <div>
+          <h3>Core Guides</h3>
+          <ul class="footer-links">
+            <li><a href="../">UIF Status Check Online</a></li>
+            <li><a href="../uif-payment-status-check-online/">UIF Payment Status Check Online</a></li>
+            <li><a href="../uif-status-check-online-ussd/">UIF Status Check Online USSD</a></li>
+            <li><a href="../tools/">All 6 Interactive Tools</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Official .gov.za Links</h3>
+          <ul class="footer-links">
+            <li><a href="https://uifonline.labour.gov.za" data-official-portal="Official UIF Online Claims Portal">uifonline.labour.gov.za</a></li>
+            <li><a href="https://ufiling.labour.gov.za/uif/" data-official-portal="Official uFiling Contributions Portal">ufiling.labour.gov.za</a></li>
+            <li><a href="https://www.labour.gov.za" data-official-portal="Department of Employment and Labour">labour.gov.za</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Governance &amp; Trust</h3>
+          <ul class="footer-links">
+            <li><a href="../about-editorial-policy/">Editorial Policy &amp; Research</a></li>
+            <li><a href="../privacy-security/">POPIA Privacy &amp; Security</a></li>
+            <li><a href="../sitemap.xml">XML Sitemap</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 UIFVerify SA — Independent Educational &amp; Diagnostic Platform (Not affiliated with the Department of Employment and Labour).</span>
+        <span>Free Official Helpline: 0800 030 007 | Free USSD: *134*843#</span>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="../assets/js/app.js"></script>
+</body>
+</html>
