@@ -117,21 +117,58 @@ a:hover {
   padding: 0 20px;
 }
 
-/* ---------- Top Trust Strip ---------- */
+/* ---------- Top Trust Strip (Smooth Seamless Marquee Ticker) ---------- */
 .trust-strip {
   background: var(--emerald-950);
   color: #E7F1ED;
-  font-size: 0.78rem;
-  padding: 5px 0;
+  font-size: 0.8rem;
+  padding: 6px 0;
   border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+  width: 100%;
 }
 
-.trust-strip-inner {
+.trust-strip:hover .trust-ticker-track,
+.trust-strip:focus-within .trust-ticker-track {
+  animation-play-state: paused;
+}
+
+.trust-ticker {
+  width: 100%;
+  overflow: hidden;
   display: flex;
-  flex-wrap: wrap;
+}
+
+.trust-ticker-track {
+  display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 6px 14px;
+  flex-shrink: 0;
+  width: max-content;
+  animation: trustTickerScroll 28s linear infinite;
+  will-change: transform;
+}
+
+.trust-strip-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 22px;
+  padding-right: 44px;
+  white-space: nowrap;
+}
+
+@keyframes trustTickerScroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trust-ticker-track {
+    animation: none;
+  }
 }
 
 .trust-strip strong {
@@ -139,26 +176,26 @@ a:hover {
 }
 
 .trust-strip-actions {
-  display: flex;
-  flex-wrap: wrap;
+  display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
+}
+
+.trust-dot {
+  color: rgba(246, 202, 107, 0.65);
+  font-weight: 700;
 }
 
 @media (max-width: 680px) {
   .trust-strip {
+    display: block;
     font-size: 0.72rem;
     padding: 4px 0;
   }
 
-  .trust-strip-inner > div:first-child {
-    display: none;
-  }
-
-  .trust-strip-actions {
-    width: 100%;
-    justify-content: space-between;
-    gap: 6px;
+  .trust-strip-group {
+    gap: 14px;
+    padding-right: 28px;
   }
 
   .chip-btn {
@@ -526,10 +563,6 @@ a:hover {
 }
 
 @media (max-width: 680px) {
-  .trust-strip {
-    display: none;
-  }
-
   .header-inner {
     min-height: 52px;
     gap: 8px;
