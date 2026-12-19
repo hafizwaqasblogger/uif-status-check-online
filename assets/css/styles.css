@@ -117,15 +117,20 @@ a:hover {
   padding: 0 20px;
 }
 
-/* ---------- Top Trust Strip (Smooth Seamless Marquee Ticker) ---------- */
+/* ---------- Top Trust Strip (Razor-Sharp Marquee Ticker) ---------- */
 .trust-strip {
-  background: var(--emerald-950);
-  color: #E7F1ED;
-  font-size: 0.8rem;
-  padding: 6px 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  background: #062E23;
+  color: #FFFFFF;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1.4;
+  padding: 8px 0;
+  border-bottom: 2px solid #C98A1C;
   overflow: hidden;
   width: 100%;
+  text-rendering: geometricPrecision;
 }
 
 .trust-strip:hover .trust-ticker-track,
@@ -144,15 +149,14 @@ a:hover {
   align-items: center;
   flex-shrink: 0;
   width: max-content;
-  animation: trustTickerScroll 28s linear infinite;
-  will-change: transform;
+  animation: trustTickerScroll 42s linear infinite;
 }
 
 .trust-strip-group {
   display: inline-flex;
   align-items: center;
-  gap: 22px;
-  padding-right: 44px;
+  gap: 20px;
+  padding-right: 48px;
   white-space: nowrap;
 }
 
@@ -172,7 +176,8 @@ a:hover {
 }
 
 .trust-strip strong {
-  color: #F6CA6B;
+  color: #FFD166;
+  font-weight: 800;
 }
 
 .trust-strip-actions {
@@ -182,47 +187,49 @@ a:hover {
 }
 
 .trust-dot {
-  color: rgba(246, 202, 107, 0.65);
-  font-weight: 700;
-}
-
-@media (max-width: 680px) {
-  .trust-strip {
-    display: block;
-    font-size: 0.72rem;
-    padding: 4px 0;
-  }
-
-  .trust-strip-group {
-    gap: 14px;
-    padding-right: 28px;
-  }
-
-  .chip-btn {
-    padding: 2px 8px;
-    font-size: 0.7rem;
-  }
+  color: #FFD166;
+  font-weight: 800;
 }
 
 .chip-btn {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 3px 10px;
+  padding: 4px 12px;
   border-radius: var(--radius-pill);
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  background: rgba(255, 255, 255, 0.08);
+  border: 1.5px solid #F4B740;
+  background: #0B4F3E;
   color: #FFFFFF;
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  font-weight: 600;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  line-height: 1.25;
   cursor: pointer;
-  transition: background 0.15s ease, border-color 0.15s ease;
+  transition: background 0.15s ease, color 0.15s ease;
 }
 
 .chip-btn:hover {
-  background: rgba(255, 255, 255, 0.18);
-  border-color: #F6CA6B;
+  background: #F4B740;
+  color: #04251C;
+}
+
+@media (max-width: 680px) {
+  .trust-strip {
+    display: block;
+    font-size: 0.78rem;
+    padding: 6px 0;
+  }
+
+  .trust-strip-group {
+    gap: 14px;
+    padding-right: 32px;
+  }
+
+  .chip-btn {
+    padding: 3px 9px;
+    font-size: 0.74rem;
+  }
 }
 
 /* ---------- Sticky Header ---------- */
