@@ -459,6 +459,10 @@ a:hover {
   align-items: start;
 }
 
+.hero-grid > * {
+  min-width: 0;
+}
+
 @media (max-width: 960px) {
   .hero-grid {
     grid-template-columns: 1fr;
@@ -1020,11 +1024,12 @@ tr:last-child td {
 
 /* ---------- Interactive USSD Handset Simulator ---------- */
 .ussd-phone {
+  width: 100%;
   max-width: 380px;
   margin: 0 auto;
   background: #14221E;
   border-radius: 28px;
-  padding: 16px;
+  padding: 14px;
   border: 3px solid #2A4039;
   box-shadow: var(--shadow-lg);
   color: #FFFFFF;
