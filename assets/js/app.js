@@ -888,10 +888,208 @@ function initDirectoryTools() {
   }
 }
 
+/* ---------- 10. Site-Wide Dark/Light Mode & Accent Color Switcher ---------- */
+const THEME_MODE_KEY = "uifverify_theme_mode";
+const THEME_ACCENT_KEY = "uifverify_theme_accent";
+const ACCENT_PALETTES = [
+  { id: "emerald", label: "Emerald", color: "#0B4F3E" },
+  { id: "blue", label: "Blue", color: "#1B4382" },
+  { id: "teal", label: "Teal", color: "#0F5E64" },
+  { id: "indigo", label: "Indigo", color: "#3A3782" }
+];
+
+function applyTheme(mode, accent) {
+  const safeMode = mode === "dark" ? "dark" : "light";
+  const safeAccent = ACCENT_PALETTES.some((p) => p.id === accent) ? accent : "emerald";
+  document.documentElement.setAttribute("data-theme", safeMode);
+  document.documentElement.setAttribute("data-accent", safeAccent);
+  try {
+    localStorage.setItem(THEME_MODE_KEY, safeMode);
+    localStorage.setItem(THEME_ACCENT_KEY, safeAccent);
+  } catch {
+    // ignore storage errors
+  }
+  return { mode: safeMode, accent: safeAccent };
+}
+
+function initThemeControls() {
+  let savedMode = "light";
+  let savedAccent = "emerald";
+  try {
+    savedMode = localStorage.getItem(THEME_MODE_KEY) || "light";
+    savedAccent = localStorage.getItem(THEME_ACCENT_KEY) || "emerald";
+  } catch {
+    // ignore storage errors
+  }
+  let current = applyTheme(savedMode, savedAccent);
+
+  const headerInner = $(".header-inner");
+  if (!headerInner || $("#theme-control-root")) return;
+
+  const root = document.createElement("div");
+  root.id = "theme-control-root";
+  root.className = "theme-control";
+
+  const trigger = document.createElement("button");
+  trigger.type = "button";
+  trigger.className = "theme-trigger";
+  trigger.setAttribute("aria-expanded", "false");
+  trigger.setAttribute("aria-label", "Change theme mode and color");
+
+  const iconSpan = document.createElement("span");
+  iconSpan.textContent = current.mode === "dark" ? "🌙" : "☀️";
+  const labelSpan = document.createElement("span");
+  labelSpan.className = "theme-trigger-label";
+  labelSpan.textContent = "Theme";
+  trigger.append(iconSpan, labelSpan);
+
+  const popover = document.createElement("div");
+  popover.className = "theme-popover";
+  popover.hidden = true;
+  popover.setAttribute("role", "dialog");
+  popover.setAttribute("aria-label", "Theme and color settings");
+
+  const modeTitle = document.createElement("p");
+  modeTitle.className = "theme-popover-title";
+  modeTitle.textContent = "Display Mode";
+
+  const modeGroup = document.createElement("div");
+  modeGroup.className = "mode-toggle-group";
+
+  const lightBtn = document.createElement("button");
+  lightBtn.type = "button";
+  lightBtn.className = "mode-btn";
+  lightBtn.textContent = "☀️ Light";
+
+  const darkBtn = document.createElement("button");
+  darkBtn.type = "button";
+  darkBtn.className = "mode-btn";
+  darkBtn.textContent = "🌙 Dark";
+
+  modeGroup.append(lightBtn, darkBtn);
+
+  const colorTitle = document.createElement("p");
+  colorTitle.className = "theme-popover-title";
+  colorTitle.textContent = "Design Color";
+
+  const swatchGrid = document.createElement("div");
+  swatchGrid.className = "swatch-grid";
+
+  const swatchButtons = ACCENT_PALETTES.map((palette) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "swatch-btn";
+    btn.setAttribute("data-accent-choice", palette.id);
+
+    const dot = document.createElement("span");
+    dot.className = "swatch-dot";
+    dot.style.backgroundColor = palette.color;
+
+    const txt = document.createElement("span");
+    txt.textContent = palette.label;
+
+    btn.append(dot, txt);
+    btn.addEventListener("click", () => {
+      current = applyTheme(current.mode, palette.id);
+      syncUI();
+      showToast(`Design color set to ${palette.label}.`);
+    });
+    swatchGrid.appendChild(btn);
+    return btn;
+  });
+
+  const syncUI = () => {
+    iconSpan.textContent = current.mode === "dark" ? "🌙" : "☀️";
+    lightBtn.classList.toggle("is-active", current.mode === "light");
+    darkBtn.classList.toggle("is-active", current.mode === "dark");
+    swatchButtons.forEach((btn) => {
+      btn.classList.toggle("is-active", btn.getAttribute("data-accent-choice") === current.accent);
+    });
+  };
+
+  lightBtn.addEventListener("click", () => {
+    current = applyTheme("light", current.accent);
+    syncUI();
+    showToast("Light mode enabled.");
+  });
+
+  darkBtn.addEventListener("click", () => {
+    current = applyTheme("dark", current.accent);
+    syncUI();
+    showToast("Dark mode enabled.");
+  });
+
+  trigger.addEventListener("click", (e) => {
+    e.stopPropagation();
+    const isOpen = !popover.hidden;
+    popover.hidden = isOpen;
+    trigger.setAttribute("aria-expanded", String(!isOpen));
+  });
+
+  document.addEventListener("click", (e) => {
+    if (!root.contains(e.target) && !popover.hidden) {
+      popover.hidden = true;
+      trigger.setAttribute("aria-expanded", "false");
+    }
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !popover.hidden) {
+      popover.hidden = true;
+      trigger.setAttribute("aria-expanded", "false");
+    }
+  });
+
+  popover.append(modeTitle, modeGroup, colorTitle, swatchGrid);
+  root.append(trigger, popover);
+
+  const actionsWrap = document.createElement("div");
+  actionsWrap.className = "header-actions";
+  const cta = headerInner.querySelector(".header-cta");
+  const menuBtn = headerInner.querySelector(".mobile-menu-btn");
+  if (cta) {
+    headerInner.insertBefore(actionsWrap, cta);
+    actionsWrap.append(root, cta);
+  } else if (menuBtn) {
+    headerInner.insertBefore(actionsWrap, menuBtn);
+    actionsWrap.append(root, menuBtn);
+  } else {
+    headerInner.appendChild(root);
+  }
+
+  syncUI();
+}
+
+/* ---------- 11. Expandable Troubleshooter Drawer (Beside USSD Simulator Tab) ---------- */
+function initDiagnosticDrawer() {
+  const toggleBtn = $("#diag-drawer-toggle");
+  const closeBtn = $("#diag-drawer-close");
+  const drawer = $("#diag-drawer");
+  if (!toggleBtn || !drawer) return;
+
+  const setOpen = (open) => {
+    drawer.hidden = !open;
+    toggleBtn.setAttribute("aria-expanded", String(open));
+    toggleBtn.textContent = open
+      ? "Interactive Claim Status Troubleshooter ▴"
+      : "Interactive Claim Status Troubleshooter ▾";
+    if (open) {
+      drawer.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+  };
+
+  toggleBtn.addEventListener("click", () => setOpen(drawer.hidden));
+  if (closeBtn) {
+    closeBtn.addEventListener("click", () => setOpen(false));
+  }
+}
+
 document.addEventListener("DOMContentLoaded", () => {
+  initThemeControls();
   initNavigation();
   initTocScrollSpy();
   initFaqAccordions();
+  initDiagnosticDrawer();
   initDiagnosticWizard();
   initIdValidator();
   initBenefitCalculator();

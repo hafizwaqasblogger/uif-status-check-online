@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./assets/css/styles.css?v=6">
+  <link rel="stylesheet" href="./assets/css/styles.css?v=7">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -150,45 +150,25 @@
           </ol>
         </nav>
 
-        <div class="hero-grid">
-          <div>
-            <span class="badge badge-emerald">Verified South African UIF Guide • 2026</span>
-            <h1>UIF Status Check Online in South Africa: Official Guide &amp; Claim Tools</h1>
+        <div class="hero-single">
+          <span class="badge badge-emerald">Verified South African UIF Guide • 2026</span>
+          <h1>UIF Status Check Online in South Africa: Official Guide &amp; Claim Tools</h1>
 
-            <div class="hero-intro">
-              <p>Checking your UIF status is most important for workers in South Africa. You can check and track your UIF status online without visiting any official Department and UIF office. The following official methods allow you to check your status online.</p>
-            </div>
-
-            <div class="quick-action-row">
-              <a class="btn btn-primary" href="https://uifonline.labour.gov.za" data-official-portal="Official UIF Online Claims Portal">Open UIF Online Portal ↗</a>
-              <a class="btn btn-outline" href="https://ufiling.labour.gov.za/uif/" data-official-portal="Official uFiling Contributions Portal">Open uFiling Portal ↗</a>
-              <a class="btn btn-gold" href="./uif-status-check-online-ussd/">Try *134*843# USSD Simulator</a>
-            </div>
-
-            <div class="hero-facts-strip">
-              <div class="fact-pill">
-                <span class="fact-pill-label">Free USSD Code</span>
-                <span class="fact-pill-val">*134*843#</span>
-              </div>
-              <div class="fact-pill">
-                <span class="fact-pill-label">Toll-Free Help</span>
-                <span class="fact-pill-val">0800 030 007</span>
-              </div>
-              <div class="fact-pill">
-                <span class="fact-pill-label">Salary Ceiling</span>
-                <span class="fact-pill-val">R17,712 / mo</span>
-              </div>
-              <div class="fact-pill">
-                <span class="fact-pill-label">Claim Window</span>
-                <span class="fact-pill-val">6 Months</span>
-              </div>
-            </div>
+          <div class="hero-intro">
+            <p>Checking your UIF status is most important for workers in South Africa. You can check and track your UIF status online without visiting any official Department and UIF office. The following official methods allow you to check your status online.</p>
           </div>
 
-          <aside class="card card-elevated" aria-label="Interactive UIF Claim Status Diagnostic Tool">
+          <div class="quick-action-row">
+            <a class="btn btn-primary" href="https://uifonline.labour.gov.za" data-official-portal="Official UIF Online Claims Portal">Open UIF Online Portal ↗</a>
+            <a class="btn btn-outline" href="https://ufiling.labour.gov.za/uif/" data-official-portal="Official uFiling Contributions Portal">Open uFiling Portal ↗</a>
+            <a class="btn btn-gold" href="./uif-status-check-online-ussd/">Try *134*843# USSD Simulator</a>
+            <button type="button" id="diag-drawer-toggle" class="btn btn-outline" aria-expanded="false" aria-controls="diag-drawer">Interactive Claim Status Troubleshooter ▾</button>
+          </div>
+
+          <aside id="diag-drawer" class="card card-elevated diag-drawer" aria-label="Interactive UIF Claim Status Diagnostic Tool" hidden>
             <div class="tool-panel-header">
               <h2>Interactive Claim Status Troubleshooter</h2>
-              <span class="badge badge-gold">Instant Diagnosis</span>
+              <button type="button" id="diag-drawer-close" class="diag-drawer-close" aria-label="Close Troubleshooter">Close ✕</button>
             </div>
 
             <form id="uif-diagnostic-form">
@@ -230,6 +210,25 @@
 
             <div id="uif-diagnostic-output" class="result-box" aria-live="polite"></div>
           </aside>
+
+          <div class="hero-facts-strip">
+            <div class="fact-pill">
+              <span class="fact-pill-label">Free USSD Code</span>
+              <span class="fact-pill-val">*134*843#</span>
+            </div>
+            <div class="fact-pill">
+              <span class="fact-pill-label">Toll-Free Help</span>
+              <span class="fact-pill-val">0800 030 007</span>
+            </div>
+            <div class="fact-pill">
+              <span class="fact-pill-label">Salary Ceiling</span>
+              <span class="fact-pill-val">R17,712 / mo</span>
+            </div>
+            <div class="fact-pill">
+              <span class="fact-pill-label">Claim Window</span>
+              <span class="fact-pill-val">6 Months</span>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -685,6 +684,6 @@
     </div>
   </footer>
 
-  <script type="module" src="./assets/js/app.js?v=2"></script>
+  <script type="module" src="./assets/js/app.js?v=3"></script>
 </body>
 </html>
