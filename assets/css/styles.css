@@ -1189,6 +1189,127 @@ tr:last-child td {
   gap: 18px;
 }
 
+/* Vertical editorial stack inside articles */
+.article-section .cards-grid-2,
+.article-section .cards-grid-3 {
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+/* Collapsible Diagnostic Output Box */
+.diag-toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: transparent;
+  border: none;
+  padding: 0;
+  margin: 0;
+  text-align: left;
+  cursor: pointer;
+  color: var(--emerald-950);
+  font-family: var(--font-sans);
+}
+
+.diag-toggle-title {
+  font-size: 0.96rem;
+  font-weight: 800;
+  line-height: 1.3;
+  flex: 1;
+}
+
+.diag-toggle-pill {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: rgba(11, 79, 62, 0.1);
+  color: var(--emerald-900);
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.result-box.warn .diag-toggle-pill {
+  background: rgba(168, 91, 6, 0.14);
+  color: #7D4403;
+}
+
+.result-box.danger .diag-toggle-pill {
+  background: rgba(185, 28, 28, 0.12);
+  color: #991B1B;
+}
+
+.diag-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(15, 29, 25, 0.12);
+}
+
+.diag-body[hidden] {
+  display: none;
+}
+
+.diag-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.diag-step-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.75);
+  border: 1px solid rgba(15, 29, 25, 0.1);
+  border-left: 3px solid var(--emerald-700);
+  border-radius: 6px;
+  padding: 8px 10px;
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+
+.result-box.warn .diag-step-item {
+  border-left-color: var(--gold-500);
+}
+
+.result-box.danger .diag-step-item {
+  border-left-color: var(--status-danger);
+}
+
+.diag-step-num {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--emerald-800);
+  color: #FFFFFF;
+  font-size: 0.74rem;
+  font-weight: 800;
+  margin-top: 1px;
+}
+
+.result-box.warn .diag-step-num {
+  background: #A85B06;
+}
+
+.result-box.danger .diag-step-num {
+  background: var(--status-danger);
+}
+
 @media (max-width: 880px) {
   .cards-grid-3 {
     grid-template-columns: 1fr;

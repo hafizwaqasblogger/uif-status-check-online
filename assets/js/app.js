@@ -208,13 +208,17 @@ function initFaqAccordions() {
   });
 }
 
-/* ---------- 4. Claim Status Diagnostic Wizard ---------- */
+/* ---------- 4. Claim Status Diagnostic Wizard (Collapsible & Vertical) ---------- */
 function initDiagnosticWizard() {
   const form = $("#uif-diagnostic-form");
   const output = $("#uif-diagnostic-output");
   if (!form || !output) return;
 
-  const render = () => {
+  let isExpanded = false;
+
+  const render = (forceExpand = false) => {
+    if (forceExpand) isExpanded = true;
+
     const claimType = $("#diag-claim-type").value;
     const statusKey = $("#diag-status").value;
     const daysWaiting = $("#diag-days").value;
@@ -223,34 +227,63 @@ function initDiagnosticWizard() {
     output.className = `result-box ${result.tone === "pending" ? "warn" : result.tone === "danger" ? "danger" : ""}`;
     output.replaceChildren();
 
-    const heading = document.createElement("h4");
-    heading.style.margin = "0 0 6px";
-    heading.textContent = result.headline;
+    const toggleBtn = document.createElement("button");
+    toggleBtn.type = "button";
+    toggleBtn.className = "diag-toggle";
+    toggleBtn.setAttribute("aria-expanded", String(isExpanded));
+
+    const titleSpan = document.createElement("span");
+    titleSpan.className = "diag-toggle-title";
+    titleSpan.textContent = result.headline;
+
+    const pillSpan = document.createElement("span");
+    pillSpan.className = "diag-toggle-pill";
+    pillSpan.textContent = isExpanded ? "Hide ▴" : "Show ▾";
+
+    toggleBtn.append(titleSpan, pillSpan);
+
+    const body = document.createElement("div");
+    body.className = "diag-body";
+    body.hidden = !isExpanded;
+
+    toggleBtn.addEventListener("click", () => {
+      isExpanded = !isExpanded;
+      body.hidden = !isExpanded;
+      toggleBtn.setAttribute("aria-expanded", String(isExpanded));
+      pillSpan.textContent = isExpanded ? "Hide ▴" : "Show ▾";
+    });
 
     const causeP = document.createElement("p");
-    causeP.style.margin = "0 0 10px";
-    causeP.style.fontSize = "0.92rem";
+    causeP.style.margin = "0";
+    causeP.style.fontSize = "0.9rem";
     causeP.textContent = result.rootCause;
 
     const list = document.createElement("ol");
-    list.style.margin = "0 0 12px";
-    list.style.paddingLeft = "18px";
-    list.style.fontSize = "0.9rem";
-    result.actions.forEach((step) => {
+    list.className = "diag-steps";
+    result.actions.forEach((step, idx) => {
       const li = document.createElement("li");
-      li.style.marginBottom = "4px";
-      li.textContent = step;
+      li.className = "diag-step-item";
+
+      const num = document.createElement("span");
+      num.className = "diag-step-num";
+      num.textContent = String(idx + 1);
+
+      const txt = document.createElement("span");
+      txt.textContent = step;
+
+      li.append(num, txt);
       list.appendChild(li);
     });
 
     const btnRow = document.createElement("div");
     btnRow.style.display = "flex";
-    btnRow.style.flexWrap = "wrap";
+    btnRow.style.flexDirection = "column";
     btnRow.style.gap = "8px";
 
     const copyBtn = document.createElement("button");
     copyBtn.type = "button";
     copyBtn.className = "btn btn-outline btn-sm";
+    copyBtn.style.width = "100%";
     copyBtn.textContent = "Copy Escalation Note";
     copyBtn.addEventListener("click", async () => {
       try {
@@ -262,15 +295,16 @@ function initDiagnosticWizard() {
     });
 
     btnRow.appendChild(copyBtn);
-    output.append(heading, causeP, list, btnRow);
+    body.append(causeP, list, btnRow);
+    output.append(toggleBtn, body);
   };
 
   form.addEventListener("submit", (e) => {
     e.preventDefault();
-    render();
+    render(true);
   });
-  ["change", "input"].forEach((ev) => form.addEventListener(ev, render));
-  render();
+  ["change", "input"].forEach((ev) => form.addEventListener(ev, () => render(true)));
+  render(false);
 }
 
 /* ---------- 5. SA 13-Digit ID Luhn Structural Validator ---------- */
