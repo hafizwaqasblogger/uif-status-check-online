@@ -1045,16 +1045,13 @@ function initThemeControls() {
 
   const actionsWrap = document.createElement("div");
   actionsWrap.className = "header-actions";
-  const cta = headerInner.querySelector(".header-cta");
   const menuBtn = headerInner.querySelector(".mobile-menu-btn");
-  if (cta) {
-    headerInner.insertBefore(actionsWrap, cta);
-    actionsWrap.append(root, cta);
-  } else if (menuBtn) {
+  if (menuBtn) {
     headerInner.insertBefore(actionsWrap, menuBtn);
     actionsWrap.append(root, menuBtn);
   } else {
-    headerInner.appendChild(root);
+    headerInner.appendChild(actionsWrap);
+    actionsWrap.appendChild(root);
   }
 
   syncUI();
