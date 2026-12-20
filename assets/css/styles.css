@@ -502,13 +502,15 @@
     display: inline-flex;
   }
 
-  .toc-sidebar .toc-card-main {
+  .toc-sidebar .toc-card-main,
+  .toc-sidebar .toc-card-related {
     display: none;
   }
 }
 
 @media (min-width: 981px) {
-  .mobile-toc-drawer {
+  .mobile-toc-drawer,
+  #related-guides {
     display: none !important;
   }
 }
