@@ -1046,11 +1046,10 @@ function initThemeControls() {
   const actionsWrap = document.createElement("div");
   actionsWrap.className = "header-actions";
   const menuBtn = headerInner.querySelector(".mobile-menu-btn");
+  headerInner.appendChild(actionsWrap);
   if (menuBtn) {
-    headerInner.insertBefore(actionsWrap, menuBtn);
     actionsWrap.append(root, menuBtn);
   } else {
-    headerInner.appendChild(actionsWrap);
     actionsWrap.appendChild(root);
   }
 
@@ -1081,12 +1080,35 @@ function initDiagnosticDrawer() {
   }
 }
 
+/* ---------- 12. Mobile Collapsible "On This Page" Drawer ---------- */
+function initMobileTocDrawer() {
+  const toggleBtn = $("#mobile-toc-toggle");
+  const closeBtn = $("#mobile-toc-close");
+  const drawer = $("#mobile-toc-drawer");
+  if (!toggleBtn || !drawer) return;
+
+  const setOpen = (open) => {
+    drawer.hidden = !open;
+    toggleBtn.setAttribute("aria-expanded", String(open));
+    toggleBtn.textContent = open ? "On This Page ▴" : "On This Page ▾";
+  };
+
+  toggleBtn.addEventListener("click", () => setOpen(drawer.hidden));
+  if (closeBtn) {
+    closeBtn.addEventListener("click", () => setOpen(false));
+  }
+  drawer.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => setOpen(false));
+  });
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   initThemeControls();
   initNavigation();
   initTocScrollSpy();
   initFaqAccordions();
   initDiagnosticDrawer();
+  initMobileTocDrawer();
   initDiagnosticWizard();
   initIdValidator();
   initBenefitCalculator();
