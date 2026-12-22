@@ -2106,6 +2106,322 @@ tr:last-child td {
   border: 1px solid var(--border-strong);
 }
 
+/* ==========================================================================
+   Transparent / Frosted Glass UI Layer (Light + Dark + All 4 Accent Colors)
+   Container-only backdrop-filter keeps every line of text razor-sharp.
+   ========================================================================== */
+
+:root {
+  --glass-bg: rgba(255, 255, 255, 0.56);
+  --glass-bg-strong: rgba(255, 255, 255, 0.72);
+  --glass-bg-subtle: rgba(255, 255, 255, 0.38);
+  --glass-header: rgba(255, 255, 255, 0.62);
+  --glass-border: rgba(255, 255, 255, 0.72);
+  --glass-border-outer: rgba(11, 79, 62, 0.14);
+  --glass-shadow: 0 8px 30px rgba(7, 56, 43, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.78);
+  --glass-blur: blur(14px) saturate(145%);
+}
+
+:root[data-theme="dark"] {
+  --glass-bg: rgba(18, 28, 25, 0.56);
+  --glass-bg-strong: rgba(20, 32, 28, 0.72);
+  --glass-bg-subtle: rgba(255, 255, 255, 0.06);
+  --glass-header: rgba(13, 21, 18, 0.64);
+  --glass-border: rgba(255, 255, 255, 0.14);
+  --glass-border-outer: rgba(255, 255, 255, 0.12);
+  --glass-shadow: 0 10px 32px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+}
+
+:root[data-theme="dark"][data-accent="blue"] {
+  --glass-bg: rgba(16, 26, 42, 0.56);
+  --glass-bg-strong: rgba(18, 29, 48, 0.72);
+  --glass-header: rgba(11, 18, 31, 0.66);
+}
+
+:root[data-theme="dark"][data-accent="teal"] {
+  --glass-bg: rgba(14, 29, 32, 0.56);
+  --glass-bg-strong: rgba(17, 34, 37, 0.72);
+  --glass-header: rgba(10, 22, 24, 0.66);
+}
+
+:root[data-theme="dark"][data-accent="indigo"] {
+  --glass-bg: rgba(22, 22, 42, 0.58);
+  --glass-bg-strong: rgba(25, 25, 48, 0.74);
+  --glass-header: rgba(15, 15, 30, 0.68);
+}
+
+/* Soft ambient canvas behind transparent frosted surfaces */
+body {
+  background-color: #EAF3EF;
+  background-image:
+    radial-gradient(circle at 12% 14%, rgba(19, 122, 95, 0.24) 0%, transparent 40%),
+    radial-gradient(circle at 86% 10%, rgba(201, 138, 28, 0.2) 0%, transparent 38%),
+    radial-gradient(circle at 75% 68%, rgba(11, 79, 62, 0.18) 0%, transparent 44%),
+    radial-gradient(circle at 18% 82%, rgba(201, 138, 28, 0.14) 0%, transparent 40%),
+    linear-gradient(145deg, #EEF6F2 0%, #E3EFEA 50%, #F5F1E6 100%);
+  background-attachment: fixed;
+}
+
+:root[data-accent="blue"] body {
+  background-color: #E7EEF9;
+  background-image:
+    radial-gradient(circle at 12% 14%, rgba(47, 104, 191, 0.24) 0%, transparent 42%),
+    radial-gradient(circle at 86% 10%, rgba(217, 119, 6, 0.16) 0%, transparent 38%),
+    radial-gradient(circle at 74% 68%, rgba(27, 67, 130, 0.18) 0%, transparent 44%),
+    linear-gradient(145deg, #EEF4FC 0%, #E2EBF8 55%, #F5EFE6 100%);
+}
+
+:root[data-accent="teal"] body {
+  background-color: #E5F3F4;
+  background-image:
+    radial-gradient(circle at 12% 14%, rgba(26, 145, 153, 0.24) 0%, transparent 42%),
+    radial-gradient(circle at 86% 10%, rgba(212, 146, 30, 0.18) 0%, transparent 38%),
+    radial-gradient(circle at 74% 68%, rgba(15, 94, 100, 0.18) 0%, transparent 44%),
+    linear-gradient(145deg, #ECF8F8 0%, #DFEFF0 55%, #F4F1E8 100%);
+}
+
+:root[data-accent="indigo"] body {
+  background-color: #ECEBF9;
+  background-image:
+    radial-gradient(circle at 12% 14%, rgba(94, 90, 190, 0.24) 0%, transparent 42%),
+    radial-gradient(circle at 86% 10%, rgba(221, 160, 39, 0.16) 0%, transparent 38%),
+    radial-gradient(circle at 74% 68%, rgba(58, 55, 130, 0.18) 0%, transparent 44%),
+    linear-gradient(145deg, #F3F2FC 0%, #E7E6F7 55%, #F6F1E7 100%);
+}
+
+:root[data-theme="dark"] body {
+  background-color: #08120F;
+  background-image:
+    radial-gradient(circle at 14% 12%, rgba(19, 122, 95, 0.34) 0%, transparent 42%),
+    radial-gradient(circle at 86% 14%, rgba(201, 138, 28, 0.2) 0%, transparent 38%),
+    radial-gradient(circle at 72% 76%, rgba(11, 79, 62, 0.28) 0%, transparent 46%),
+    linear-gradient(155deg, #07100D 0%, #0D1915 52%, #111510 100%);
+}
+
+:root[data-theme="dark"][data-accent="blue"] body {
+  background-color: #080E18;
+  background-image:
+    radial-gradient(circle at 14% 12%, rgba(47, 104, 191, 0.34) 0%, transparent 42%),
+    radial-gradient(circle at 86% 14%, rgba(217, 119, 6, 0.18) 0%, transparent 38%),
+    radial-gradient(circle at 72% 76%, rgba(27, 67, 130, 0.28) 0%, transparent 46%),
+    linear-gradient(155deg, #070C16 0%, #0E1726 52%, #10141A 100%);
+}
+
+:root[data-theme="dark"][data-accent="teal"] body {
+  background-color: #071213;
+  background-image:
+    radial-gradient(circle at 14% 12%, rgba(26, 145, 153, 0.32) 0%, transparent 42%),
+    radial-gradient(circle at 86% 14%, rgba(212, 146, 30, 0.18) 0%, transparent 38%),
+    radial-gradient(circle at 72% 76%, rgba(15, 94, 100, 0.28) 0%, transparent 46%),
+    linear-gradient(155deg, #061011 0%, #0C1C1F 52%, #111614 100%);
+}
+
+:root[data-theme="dark"][data-accent="indigo"] body {
+  background-color: #0B0B17;
+  background-image:
+    radial-gradient(circle at 14% 12%, rgba(94, 90, 190, 0.34) 0%, transparent 42%),
+    radial-gradient(circle at 86% 14%, rgba(221, 160, 39, 0.16) 0%, transparent 38%),
+    radial-gradient(circle at 72% 76%, rgba(58, 55, 130, 0.28) 0%, transparent 46%),
+    linear-gradient(155deg, #090914 0%, #141428 52%, #16141C 100%);
+}
+
+/* Transparent top trust strip & sticky frosted header */
+.trust-strip {
+  background: rgba(6, 46, 35, 0.78);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+  backdrop-filter: blur(12px) saturate(140%);
+}
+
+:root[data-accent="blue"] .trust-strip {
+  background: rgba(11, 27, 54, 0.8);
+}
+
+:root[data-accent="teal"] .trust-strip {
+  background: rgba(6, 38, 41, 0.8);
+}
+
+:root[data-accent="indigo"] .trust-strip {
+  background: rgba(25, 24, 59, 0.82);
+}
+
+.site-header,
+:root[data-theme="dark"] .site-header,
+:root[data-theme="dark"][data-accent="blue"] .site-header,
+:root[data-theme="dark"][data-accent="teal"] .site-header,
+:root[data-theme="dark"][data-accent="indigo"] .site-header {
+  background: var(--glass-header);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border-bottom: 1px solid var(--glass-border);
+  box-shadow: 0 4px 20px rgba(7, 56, 43, 0.06);
+}
+
+/* Let hero breathe directly over the ambient canvas */
+.hero,
+:root[data-theme="dark"] .hero {
+  background: transparent;
+  border-bottom: 1px solid var(--glass-border-outer);
+}
+
+/* Frosted glass cards, sections, sidebar TOC, intro, drawers & modals */
+.article-section,
+.card,
+.toc-card,
+.hero-intro,
+.fact-pill,
+.theme-popover,
+.portal-modal,
+.faq-item {
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+}
+
+.hero-intro {
+  border-left: 4px solid var(--emerald-700);
+}
+
+.card-elevated {
+  background: var(--glass-bg-strong);
+}
+
+.step-card,
+.related-guide-card,
+.metric-tile,
+.checklist-item {
+  background: var(--glass-bg-subtle);
+  border: 1px solid var(--glass-border);
+}
+
+.table-wrap {
+  background: var(--glass-bg-subtle);
+  border: 1px solid var(--glass-border);
+}
+
+table {
+  background: transparent;
+}
+
+th {
+  background: rgba(11, 79, 62, 0.09);
+}
+
+:root[data-theme="dark"] th {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.form-control,
+.btn-outline,
+.theme-trigger,
+.mobile-menu-btn,
+.tab-btn:not(.is-active) {
+  background: var(--glass-bg-strong);
+  border-color: var(--glass-border-outer);
+}
+
+:root[data-theme="dark"] .form-control,
+:root[data-theme="dark"] .btn-outline,
+:root[data-theme="dark"] .theme-trigger,
+:root[data-theme="dark"] .mobile-menu-btn,
+:root[data-theme="dark"] .tab-btn:not(.is-active) {
+  background: var(--glass-bg-subtle);
+  border-color: var(--glass-border);
+}
+
+.figure-box {
+  background: var(--glass-bg-subtle);
+  border-color: var(--glass-border);
+}
+
+.figure-box figcaption {
+  background: var(--glass-bg);
+  border-top-color: var(--glass-border-outer);
+}
+
+.summary-box {
+  background: rgba(7, 56, 43, 0.78);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.summary-item {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+.site-footer,
+:root[data-theme="dark"] .site-footer {
+  background: rgba(4, 37, 28, 0.82);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+:root[data-accent="blue"] .site-footer {
+  background: rgba(11, 27, 54, 0.84);
+}
+
+:root[data-accent="teal"] .site-footer {
+  background: rgba(6, 38, 41, 0.84);
+}
+
+:root[data-accent="indigo"] .site-footer {
+  background: rgba(25, 24, 59, 0.86);
+}
+
+.result-box {
+  background: rgba(229, 242, 237, 0.62);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border-color: rgba(11, 79, 62, 0.22);
+}
+
+.result-box.warn {
+  background: rgba(255, 249, 238, 0.68);
+  border-color: rgba(201, 138, 28, 0.42);
+}
+
+.result-box.danger {
+  background: rgba(254, 236, 236, 0.68);
+  border-color: rgba(185, 28, 28, 0.35);
+}
+
+:root[data-theme="dark"] .result-box {
+  background: rgba(16, 38, 31, 0.62);
+  border-color: rgba(52, 211, 153, 0.28);
+}
+
+:root[data-theme="dark"] .result-box.warn {
+  background: rgba(43, 33, 14, 0.66);
+  border-color: rgba(251, 191, 36, 0.34);
+}
+
+:root[data-theme="dark"] .result-box.danger {
+  background: rgba(46, 21, 21, 0.66);
+  border-color: rgba(248, 113, 113, 0.34);
+}
+
+.security-notice {
+  background: rgba(255, 249, 238, 0.62);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+:root[data-theme="dark"] .security-notice {
+  background: rgba(43, 34, 16, 0.62);
+}
+
+@media (max-width: 1120px) {
+  .main-nav {
+    background: var(--glass-bg-strong);
+    -webkit-backdrop-filter: var(--glass-blur);
+    backdrop-filter: var(--glass-blur);
+  }
+}
+
 /* ---------- Print Stylesheet ---------- */
 @media print {
   .trust-strip,
